@@ -26,7 +26,6 @@ Setup Firebase project in console
 * Create db/store 
 ** Firestore DB (use "(default)") - if using firestore!
 ** Data 
-* Create Hosting 
 
 Initialise firebase in codebase
 
