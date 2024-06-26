@@ -7,23 +7,31 @@ Basic setup
 * Make the following folder structure 
 ```
 <root>
-  portals
+  apps
     admin
     customer
-  server
 ```
 
 Setup the portals 
 
-* cd into each portal and run `npm create vite@latest ./ -- --template react-ts`
+* cd into each app and run `npm create vite@latest ./ -- --template react-ts`
 * run `npm install`
 * Add a run config for each portal (npm run dev)
 
-Setup the server 
+Setup Firebase project in console
 
-* Setup new project in Firebase console
-* Enable cloud functions in the portal (need to setup billing) 
+* Open firebase web console and login
+* Create a new project 
+* Upgrade billing 
+* Create db/store 
+** Firestore DB (use "(default)") - if using firestore!
+** Data 
+* Create Hosting 
+
+Initialise firebase in codebase
 
 * run `npm install -g firebase-tools`
-* cd into server
 * run `firebase login`
+* cd to root of project
+* run `firebase init`
+
