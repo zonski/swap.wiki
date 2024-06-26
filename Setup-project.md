@@ -24,7 +24,6 @@ Setup Firebase project in console
 * Create a new project 
 * Upgrade billing 
 * Create db/store 
-** Firestore DB (use "(default)") - if using firestore!
 ** Data 
 
 Initialise firebase in codebase
@@ -32,5 +31,11 @@ Initialise firebase in codebase
 * run `npm install -g firebase-tools`
 * run `firebase login`
 * cd to root of project
-* run `firebase init`
-
+* run `firebase init`, tick yes to: 
+** Functions
+** Hosting
+** Emulators
+** Data Connect 
+* Use existing project and pick your project from the list 
+* Use Typescript and choose Y to eslint
+* Install dependencies 
