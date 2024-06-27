@@ -54,7 +54,12 @@ Initialise firebase in codebase
 * Default ports for all emulators, including Emulator UI
 * For the postgres local connection string for the emulator use `postgresql://projname:projname@localhost/projname` (replace projname with your project's name). You may need to first create the user (with password) and database all set to projname.
 
-* Run `firebase deploy` to get the initial setup happening
+* Run `firebase deploy` to get the initial setup happening (you can't add additional sites until you do this) 
+
+Create an additional site for the admin portal in the Firebase console
+
+* Click `Add another site` (down the bottom - not obvious) 
+* Use a name like myproj-admin (replace myproj with your project name) 
 
 Edit firebase settings to handle multiple sites 
 
@@ -94,6 +99,8 @@ Edit firebase settings to handle multiple sites
   }
 ],
 ```
+
+Create 
 
 Add to root .gitignore 
 
