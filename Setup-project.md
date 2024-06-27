@@ -24,7 +24,7 @@ Setup Firebase project in console
 * Create a new project 
 * Upgrade billing 
 * Create db/store 
-  * Data 
+  * Data Connect is currently in private demo - need to apply for that to use it (which takes a while), otherwise skip the Data Connect steps below 
 
 Initialise firebase in codebase
 
@@ -53,3 +53,59 @@ Initialise firebase in codebase
   * Data Connect 
 * Default ports for all emulators, including Emulator UI
 * For the postgres local connection string for the emulator use `postgresql://projname:projname@localhost/projname` (replace projname with your project's name). You may need to first create the user (with password) and database all set to projname.
+
+* Run `firebase deploy` to get the initial setup happening
+
+Edit firebase settings to handle multiple sites 
+
+* Edit `firebase.json` hosting entry to be an array. Add a target of `customer` to the existing entry and duplicate the entry for `admin`. It should look like this: 
+
+```
+"hosting": [
+  {
+    "target": "customer",
+    "public": "apps/customer/dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  {
+    "target": "admin",
+    "public": "apps/admin/dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+],
+```
+
+Add to root .gitignore 
+
+```
+.idea/
+```
+
+Edit the eslint settings for the functions to be more pragmatic
+
+```
+rules: {
+  ...
+  "max-len": ["error", {"code": 120}],
+}
+```
