@@ -100,7 +100,11 @@ Edit firebase settings to handle multiple sites
 ],
 ```
 
-Create 
+Setup the firebase hosting targets for each app
+* `firebase target:apply hosting customer default-site-id` (get `default-site-id` out of Firebase console
+* `firebase target:apply hosting admin myproj-admin` (this is the ID of your admin app, which you entered above)
+
+* Deploy again using `firebase deploy --only hosting` and now two sites will be published (customer and admin) 
 
 Add to root .gitignore 
 
